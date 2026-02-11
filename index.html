@@ -55,7 +55,7 @@
             margin-bottom: 15px;
             width: 80%;
             max-width: 250px;
-            font-size: 16px; /* Prevents auto-zoom */
+            font-size: 16px; 
         }
 
         .btn-main {
@@ -93,8 +93,14 @@
         h1 { color: #ff4d6d; font-size: 1.6rem; margin-bottom: 15px; }
         p { color: #555; line-height: 1.5; font-size: 1rem; font-style: italic; margin-bottom: 20px; }
 
-        .kiss-btn {
-            background: #ff4d6d;
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .kiss-btn, .miss-btn {
             color: white;
             border: none;
             padding: 10px 20px;
@@ -104,33 +110,44 @@
             animation: pulse 1.5s infinite;
         }
 
+        .kiss-btn { background: #ff4d6d; }
+        .miss-btn { background: #ff85a1; }
+
         @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.05); }
             100% { transform: scale(1); }
         }
 
-        .floating-kiss {
+        .floating-kiss, .floating-miss {
             position: absolute;
-            font-size: 40px;
             pointer-events: none;
-            animation: kissUp 1s ease-out forwards;
+            animation: floatUp 1s ease-out forwards;
             z-index: 100;
+            white-space: nowrap;
         }
 
-        @keyframes kissUp {
+        .floating-kiss { font-size: 40px; }
+        .floating-miss { 
+            font-size: 20px; 
+            color: #ff4d6d; 
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        @keyframes floatUp {
             0% { transform: translateY(0) scale(0.5); opacity: 1; }
-            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+            100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
         }
 
         .bg-heart {
             position: absolute;
             color: rgba(255, 77, 109, 0.2);
-            animation: float 5s linear infinite;
+            animation: bgFloat 5s linear infinite;
             z-index: 1;
         }
 
-        @keyframes float {
+        @keyframes bgFloat {
             0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
             100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
         }
@@ -155,7 +172,10 @@
                 I LUM U SOOO MUCH KARBHARINBAI 💋🤧🧿❤️💕💗
             </p>
             
-            <button class="kiss-btn" onclick="giveKiss(event)">Click for a Kiss! 💋</button>
+            <div class="button-group">
+                <button class="kiss-btn" onclick="giveKiss(event)">Click for a Kiss! 💋</button>
+                <button class="miss-btn" onclick="missYou(event)">Mishh You? 🥺</button>
+            </div>
             
             <div style="margin-top: 25px; font-weight: bold; color: #ff4d6d;">
                 With all my love,<br>~Tujha Krishuu
@@ -180,18 +200,27 @@
         }
 
         function giveKiss(e) {
-            const kiss = document.createElement('div');
-            kiss.className = 'floating-kiss';
-            kiss.innerHTML = '💋';
+            createFloatingElement(e, '💋', 'floating-kiss');
+        }
+
+        function missYou(e) {
+            createFloatingElement(e, 'Mishh You Molee🤧', 'floating-miss');
+        }
+
+        function createFloatingElement(e, text, className) {
+            const el = document.createElement('div');
+            el.className = className;
+            el.innerHTML = text;
             
-            // Position near the click/tap
             const card = document.getElementById('loveCard');
             const rect = card.getBoundingClientRect();
-            kiss.style.left = (e.clientX - rect.left - 20) + 'px';
-            kiss.style.top = (e.clientY - rect.top - 40) + 'px';
             
-            card.appendChild(kiss);
-            setTimeout(() => { kiss.remove(); }, 1000);
+            // Adjusting position to center the text over the click
+            el.style.left = (e.clientX - rect.left - 50) + 'px';
+            el.style.top = (e.clientY - rect.top - 40) + 'px';
+            
+            card.appendChild(el);
+            setTimeout(() => { el.remove(); }, 1000);
         }
 
         function createHeart() {
