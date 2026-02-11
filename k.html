@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Majhya Aain chi Mulgi</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe9e9 0%, #ffc3a0 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Password Overlay */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: 0.5s;
+        }
+
+        #lock-screen h2 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 12px 20px;
+            border: 2px solid #ff4d6d;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 25px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff758c;
+            transform: scale(1.05);
+        }
+
+        /* Main Content (Hidden initially) */
+        #main-content {
+            display: none;
+            opacity: 0;
+            transition: 1s;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            z-index: 10;
+            border: 2px solid #ff4d6d;
+        }
+
+        h1 { color: #ff4d6d; font-size: 2.5rem; margin-bottom: 10px; }
+        p { color: #555; line-height: 1.6; font-size: 1.2rem; font-style: italic; }
+        .signature { margin-top: 30px; font-weight: bold; color: #ff4d6d; font-size: 1.4rem; }
+        .heart { color: #ff4d6d; font-size: 50px; margin-bottom: 20px; animation: beat 1s infinite alternate; }
+
+        @keyframes beat { to { transform: scale(1.2); } }
+
+        /* Floating Hearts Background */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.2);
+            animation: float 5s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <h2>Mi Tula Ladane Kyy Mhanto?(First letter Capital) ❤️</h2>
+        <input type="password" id="passInput" placeholder="Password...">
+        <button onclick="checkPassword()">Unlock My Heart</button>
+        <p id="error-msg" style="color: red; font-size: 0.8rem; margin-top: 10px; display: none;"> Aaaaa, Plemach Nyy Majhyavl.</p>
+    </div>
+
+    <div id="main-content">
+        <div class="card">
+            <div class="heart">❤️</div>
+            <h1>To Majhi Ladki Baykoo,</h1>
+            <p>
+                "In every heartbeat and every quiet moment, I find myself thinking of you. 
+                You are the light of my life, the grace in my steps, and the joy in my soul. 
+                Thank you for being my partner, my best friend, and my forever.
+                Umaaaaaaaaaaaaaaaaaa......💋💋💋💋💋💋
+                I LUM U SOOO MUCH KARBHARINBAI 💋🥹💗💕❤️🧿🤧"
+            </p>
+            <div class="signature">With all my love,<br>~Tujha Krishuu</div>
+        </div>
+    </div>
+
+    <script>
+        // Password logic
+        function checkPassword() {
+            const pass = document.getElementById('passInput').value;
+            const lockScreen = document.getElementById('lock-screen');
+            const mainContent = document.getElementById('main-content');
+            const errorMsg = document.getElementById('error-msg');
+
+            if (pass === "Ujuuu") {
+                lockScreen.style.opacity = "0";
+                setTimeout(() => {
+                    lockScreen.style.display = "none";
+                    mainContent.style.display = "block";
+                    setTimeout(() => mainContent.style.opacity = "1", 50);
+                }, 500);
+            } else {
+                errorMsg.style.display = "block";
+                document.getElementById('passInput').value = "";
+            }
+        }
+
+        // Floating hearts logic
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // Allow "Enter" key to submit
+        document.getElementById("passInput").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
